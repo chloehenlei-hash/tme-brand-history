@@ -198,13 +198,20 @@ body:has(dialog[open]) { overflow: hidden; }
   box-shadow: 0 -8px 30px #210f1633;
 }
 #cart::backdrop { background: #24181170; }
-.cart-head { align-items: center; padding-top: 21px; }
+.cart-head { align-items: flex-start; padding-block: 12px; }
 .cart-body { min-height: 0; }
 @media (min-width: 690px) {
   #cart { left: auto; right: max(32px, calc((100% - 1120px) / 2)); width: min(510px, calc(100% - 64px)); }
 }
-.cart-head h2 { font-size: clamp(1.85rem, 7vw, 2.7rem); margin: 2px 0 7px; }
-.cart-head .secondary { border-radius: 100px; }
+.cart-head h2 { font-size: clamp(1.25rem, 5vw, 1.5rem); margin: 3px 0 4px; }
+.cart-head h2:focus { outline: none; }
+.cart-close {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  margin-block-start: -4px; padding: 0; border-radius: 50%;
+  background: transparent; color: var(--wine); font-size: 1.375rem; line-height: 1;
+}
+.cart-close:hover { background: #811c3210; }
+.cart-close:focus-visible { outline-offset: -2px; }
 .cart-row { grid-template-columns: clamp(58px, 16vw, 88px) minmax(0, 1fr) auto; gap: 9px; padding: 16px 0; }
 .cart-title { font-weight: 600; font-size: clamp(.94rem, 3.7vw, 1.13rem); }
 .cart-image-wrap {
@@ -223,7 +230,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .quantity input { width: 36px; border: 0; background: transparent; font-weight: 600; }
 .quantity input:focus-visible { outline-offset: -2px; }
 .remove { min-height: 30px; padding-top: 0; }
-.cart-foot { padding-bottom: 17px; background: var(--wine); color: #fff; }
+.cart-foot { padding-block: 12px; background: var(--wine); color: #fff; }
 .cart-foot p { color: #fff6f3; }
 .cart-actions { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
 .cart-actions .whatsapp { grid-column: 1; grid-row: 1; background: var(--paper); color: var(--wine); }
@@ -523,10 +530,9 @@ SOFTWARE.
   <div class="filter-options" id="filter-options"></div>
 </dialog>
 <dialog id="cart" aria-labelledby="cart-title">
-<div class="cart-head"><div><h2 id="cart-title">Your enquiry list</h2><p class="spec" id="cart-summary"></p></div><button type="button" class="secondary" id="cart-close" autofocus>Close</button></div>
+<div class="cart-head"><div><h2 id="cart-title" tabindex="-1" autofocus>Your enquiry list</h2><p class="spec" id="cart-summary"></p></div><button type="button" class="cart-close" id="cart-close" aria-label="Close enquiry list"><span aria-hidden="true">×</span></button></div>
 <div class="cart-body" id="cart-items"></div>
 <div class="cart-foot">
-<p>Choose the recipient in WhatsApp. You can review the message before sending.</p>
 <textarea class="message-fallback" id="copy-fallback" aria-label="Product enquiry message" readonly hidden></textarea>
 <div class="cart-actions"><button type="button" class="primary whatsapp" id="whatsapp">Open WhatsApp</button><button type="button" class="secondary" id="copy" aria-live="polite">Copy list</button></div>
 <p id="cart-status" role="status"></p>
