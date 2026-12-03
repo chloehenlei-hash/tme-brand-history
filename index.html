@@ -172,9 +172,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .result-bar { border-top: 1px solid var(--line); }
 .brand-story {
   display: grid;
-  grid-template-areas: "identity facts" "context context" "copy copy";
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 12px;
+  gap: 8px 24px;
   scroll-margin-top: 16px;
   margin-bottom: 16px;
   padding: clamp(16px, 3vw, 26px);
@@ -184,9 +182,6 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--card);
   color: var(--ink);
 }
-.brand-story-heading { display: contents; }
-.brand-story-identity { grid-area: identity; overflow-wrap: anywhere; }
-.brand-story-context { grid-area: context; }
 .brand-story-logo {
   display: block;
   width: 132px;
@@ -208,40 +203,11 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: clamp(1.35rem, 3vw, 1.75rem);
   line-height: 1.15;
 }
-.brand-story-tagline { margin: 0; color: var(--red); font-weight: 600; }
+.brand-story-tagline { margin: 6px 0 0; color: var(--red); font-weight: 600; }
 .brand-story-origin { margin: 4px 0 0; color: var(--muted); font-size: .875rem; }
-.brand-story-copy { grid-area: copy; max-width: 68ch; margin: 0; line-height: 1.5; }
-.brand-story-facts {
-  grid-area: facts;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  align-self: start;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.brand-story-facts li {
-  max-width: 100%;
-  padding: 4px 8px;
-  overflow-wrap: anywhere;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--muted);
-  font-size: .875rem;
-}
+.brand-story-copy { max-width: 68ch; margin: 0; line-height: 1.5; }
 @media (min-width: 690px) {
-  .brand-story {
-    grid-template-areas: "heading copy" "heading facts";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 24px;
-  }
-  .brand-story-heading { display: block; grid-area: heading; }
-  .brand-story-tagline { margin-top: 6px; }
-  .brand-story-facts { flex-flow: row wrap; gap: 6px; }
+  .brand-story { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
 .result-count { font-size: .92rem; }
 .grid { gap: 12px; }
@@ -588,18 +554,13 @@ SOFTWARE.
   <button type="button" class="category-tile" data-tone="dimsum" data-category="Buns, dumplings &amp; dim sum" aria-pressed="false"><span>Dim Sum</span></button>
 </div>
 <section class="brand-story" id="brand-story" aria-labelledby="brand-story-title" hidden>
-  <header class="brand-story-heading">
-    <div class="brand-story-identity">
-      <img class="brand-story-logo" id="brand-story-logo" alt="" decoding="async" hidden>
-      <h3 id="brand-story-title" tabindex="-1"></h3>
-    </div>
-    <div class="brand-story-context">
-      <p class="brand-story-tagline" id="brand-story-tagline"></p>
-      <p class="brand-story-origin" id="brand-story-origin" hidden></p>
-    </div>
+  <header>
+    <img class="brand-story-logo" id="brand-story-logo" alt="" decoding="async" hidden>
+    <h3 id="brand-story-title" tabindex="-1"></h3>
+    <p class="brand-story-tagline" id="brand-story-tagline"></p>
+    <p class="brand-story-origin" id="brand-story-origin" hidden></p>
   </header>
   <p class="brand-story-copy" id="brand-story-copy"></p>
-  <ul class="brand-story-facts" id="brand-story-facts" role="list"></ul>
 </section>
 <div class="result-bar" id="catalogue-results" tabindex="-1"><p class="result-count" id="result-count" role="status"></p><button type="button" class="reset" id="clear-filters" hidden>Clear filters</button></div>
 <div class="grid" id="products"></div>
@@ -1172,7 +1133,6 @@ function renderBrandStory(brand) {
   origin.textContent = story.origin;
   origin.hidden = !story.origin;
   $('brand-story-copy').textContent = story.story;
-  $('brand-story-facts').replaceChildren(...story.facts.map(fact => node('li','',fact)));
 }
 
 function renderProducts() {
